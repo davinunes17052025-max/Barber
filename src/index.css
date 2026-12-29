@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Tokens do design: cores, tipografia e animações da marca. */
+@theme {
+  --color-ink: #0b0b0c;
+  --color-bone: #f3f0e8;
+  --color-graphite: #161618;
+  --color-graphite-600: #3a3a40;
+  --color-graphite-700: #2a2a2e;
+  --color-graphite-800: #1e1e21;
+  --color-gold: #c9a55c;
+  --color-gold-light: #e2c98e;
+  --color-gold-deep: #9c7a3c;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --animate-fade-up: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fadeIn 0.5s ease-out both;
+  --animate-pulse-soft: pulseSoft 2.4s ease-out infinite;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-gold;
+  }
+
+  .section-title {
+    @apply font-display text-4xl leading-[1.08] text-bone sm:text-5xl lg:text-6xl;
+  }
+
+  .footer-title {
+    @apply mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-gold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.18em] text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ink;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 border border-bone/30 px-7 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-bone transition duration-300 hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ink;
+  }
+}
+
+/* Revelação suave ao rolar a página */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-pulse-soft {
+    animation: none;
+  }
+}
